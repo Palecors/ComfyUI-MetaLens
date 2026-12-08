@@ -35,14 +35,14 @@ MetaLens 是运行在 ComfyUI `/metalens` 路径上的**独立离线图像元数
 **通过 ComfyUI Manager 安装** — 打开 ComfyUI Manager，选择 **Install via Git URL（通过 Git URL 安装）**，填入：
 
 ```text
-https://github.com/qq761526920-dotcom/ComfyUI-MetaLens
+https://github.com/Palecors/ComfyUI-MetaLens
 ```
 
 **手动 Git 克隆安装** — 在你的 ComfyUI `custom_nodes` 目录下运行：
 
 ```sh
 cd custom_nodes
-git clone https://github.com/qq761526920-dotcom/ComfyUI-MetaLens.git
+git clone https://github.com/Palecors/ComfyUI-MetaLens.git
 cd ComfyUI-MetaLens
 python -m pip install -r requirements.txt
 ```

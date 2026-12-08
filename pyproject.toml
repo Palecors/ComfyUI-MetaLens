@@ -12,8 +12,8 @@ classifiers = [
 ]
 
 [project.urls]
-Repository = "https://github.com/qq761526920-dotcom/ComfyUI-MetaLens"
+Repository = "https://github.com/Palecors/ComfyUI-MetaLens"
 
 [tool.comfy]
-PublisherId = "qq761526920-dotcom"
+PublisherId = "palecors"
 DisplayName = "MetaLens"

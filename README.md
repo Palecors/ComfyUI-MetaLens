@@ -35,14 +35,14 @@ The interface starts in Simplified Chinese. Click **中 / EN** in the toolbar to
 **ComfyUI Manager (Git URL)** — Open ComfyUI Manager, choose **Install via Git URL**, paste:
 
 ```text
-https://github.com/qq761526920-dotcom/ComfyUI-MetaLens
+https://github.com/Palecors/ComfyUI-MetaLens
 ```
 
 **Manual Git Clone** — From your ComfyUI `custom_nodes` directory:
 
 ```sh
 cd custom_nodes
-git clone https://github.com/qq761526920-dotcom/ComfyUI-MetaLens.git
+git clone https://github.com/Palecors/ComfyUI-MetaLens.git
 cd ComfyUI-MetaLens
 python -m pip install -r requirements.txt
 ```
