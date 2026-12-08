@@ -1,0 +1,19 @@
+[project]
+name = "comfyui-metalens"
+version = "1.0.0"
+description = "Standalone offline image metadata and interactive workflow inspector for ComfyUI (/metalens)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+dependencies = ["Pillow>=10.0.0"]
+classifiers = [
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+]
+
+[project.urls]
+Repository = "https://github.com/qq761526920-dotcom/ComfyUI-MetaLens"
+
+[tool.comfy]
+PublisherId = "qq761526920-dotcom"
+DisplayName = "MetaLens"

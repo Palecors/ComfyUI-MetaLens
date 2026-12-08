@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>MetaLens</title>
+  <link rel="stylesheet" href="/metalens_static/styles.css">
+  <script type="module" src="/metalens_static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" class="brand-lens" aria-hidden="true">
+        <circle cx="20" cy="20" r="15" fill="none" stroke="currentColor"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" opacity=".4"/>
+        <path d="M20 9l5.8 10M29.5 14.5H18M29.5 25.5l-5.8-10M20 31l-5.8-10M10.5 25.5H22M10.5 14.5l5.8 10" fill="none" stroke="currentColor" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="2" fill="currentColor"/>
+      </svg>
+      <div><h1>MetaLens</h1><span data-i18n="subtitle">图像元数据检查器</span></div>
+    </div>
+    <div class="toolbar">
+      <button id="upload" class="primary"><span aria-hidden="true">↑</span> <span data-i18n="upload">上传图片</span></button>
+      <button id="refresh" class="secondary"><span aria-hidden="true">↻</span> <span data-i18n="refresh">刷新本地索引</span> <span id="index-count" class="counter">—</span></button>
+      <button id="language" class="secondary mono" title="Switch to English" aria-label="Switch to English">中 / EN</button>
+      <a class="secondary button" href="/"><span aria-hidden="true">↗</span> <span data-i18n="back">返回 ComfyUI</span></a>
+    </div>
+  </header>
+  <div class="history">
+    <span class="history-label" data-i18n="history">会话历史</span>
+    <div id="filmstrip" class="filmstrip" aria-label="会话历史" data-aria="history"></div>
+    <button id="clear" class="quiet" data-i18n="clear" hidden>清空</button>
+  </div>
+  <main class="workspace">
+    <section class="preview panel" aria-labelledby="preview-title">
+      <header class="panel-bar">
+        <h2 id="preview-title" data-i18n="preview">图像预览</h2>
+        <span id="engine" class="chip engine" hidden></span>
+      </header>
+      <div id="image-viewport" class="image-viewport">
+        <button id="dropzone" class="dropzone">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="7" width="36" height="34" rx="7"/><circle cx="17" cy="18" r="3"/><path d="M7 34l10-9 6 5 8-10 10 13"/></svg>
+          <strong data-i18n="dropTitle">拖入或选择图片</strong>
+          <span data-i18n="dropHint">支持批量打开 PNG、JPEG、WebP</span>
+          <kbd>Ctrl / ⌘ + V</kbd>
+        </button>
+        <img id="preview-image" alt="" draggable="false" hidden>
+        <div id="image-tools" class="image-tools" hidden>
+          <button class="quiet" data-image-zoom="out" data-aria="zoomOut">−</button>
+          <button id="image-scale" class="quiet mono" data-image-zoom="reset" data-aria="imageReset">100%</button>
+          <button class="quiet" data-image-zoom="in" data-aria="zoomIn">+</button>
+        </div>
+      </div>
+      <div id="image-meta" class="image-meta" hidden></div>
+      <div class="quick-actions">
+        <button class="secondary" data-action="copy-prompt" data-i18n="copyPositive" disabled>复制正向提示词</button>
+        <button class="secondary" data-action="copy-lora" data-i18n="copyLora" disabled>复制 LoRA 字符串</button>
+        <button class="secondary" data-action="download" data-i18n="download" disabled>下载工作流</button>
+        <button class="secondary send" data-action="send" data-i18n="send" disabled>发送到 ComfyUI</button>
+      </div>
+    </section>
+    <section class="details panel">
+      <div class="tabs" role="tablist" data-aria="inspectViews">
+        <button type="button" role="tab" id="tab-overview" aria-controls="view-overview" aria-selected="true" data-tab="overview" data-i18n="overview">概览</button>
+        <button type="button" role="tab" id="tab-workflow" aria-controls="view-workflow" aria-selected="false" tabindex="-1" data-tab="workflow" data-i18n="workflow">工作流</button>
+        <button type="button" role="tab" id="tab-raw" aria-controls="view-raw" aria-selected="false" tabindex="-1" data-tab="raw" data-i18n="raw">原始数据</button>
+      </div>
+      <div id="view-overview" class="tab-view overview" role="tabpanel" aria-labelledby="tab-overview"></div>
+      <div id="view-workflow" class="tab-view" role="tabpanel" aria-labelledby="tab-workflow" hidden></div>
+      <div id="view-raw" class="tab-view" role="tabpanel" aria-labelledby="tab-raw" hidden></div>
+    </section>
+  </main>
+  <div id="drag-overlay" class="drag-overlay" hidden><div><span aria-hidden="true">↓</span><strong data-i18n="dragOverlay">松开即可检查图片</strong></div></div>
+  <div id="toasts" class="toasts" aria-live="polite"></div>
+  <input id="files" type="file" accept="image/png,image/jpeg,image/webp,.png,.jpg,.jpeg,.webp" multiple hidden>
+</body>
+</html>
